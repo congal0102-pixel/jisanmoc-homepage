@@ -120,7 +120,7 @@
   .logo .word{font-family:var(--serif);font-weight:900;font-size:25px;letter-spacing:.1em;line-height:1}
   .logo small{display:block;font-weight:700;font-size:9.5px;letter-spacing:.34em;color:var(--muted);margin-top:4px}
   .menu{display:flex;gap:28px;margin-left:auto;font-size:15.5px;font-weight:600}
-  .menu a{position:relative;padding:10px 1px;color:#3d3d38;transition:color .25s}
+  .menu a{position:relative;padding:10px 1px;white-space:nowrap;color:#3d3d38;transition:color .25s}
   .menu a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--red);
     transform:scaleX(0);transform-origin:right;transition:transform .38s var(--ease)}
   .nav-cta{flex:none;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;font-size:15px;white-space:nowrap;
@@ -548,8 +548,30 @@
     footer a:hover{color:#f08a5e}
   }
 
+
+  /* ---------- mobile bottom bar ---------- */
+  .bottom-bar{display:none}
+  .gform-card iframe{display:block;width:100%}
+
   /* ---------- responsive ---------- */
   @media (max-width:1020px){
+    .inq-info{position:static}
+    .menu{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;flex-direction:column;gap:0;
+      padding:8px 5vw 16px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(20,20,16,.08)}
+    .menu.open{display:flex}
+    .menu a{padding:15px 2px;border-bottom:1px solid var(--soft2)}
+    .menu a::after{display:none}
+    .burger{display:block;margin-left:0}
+    .nav{gap:18px}
+    .nav-cta{margin-left:auto;padding:11px 18px;font-size:14.5px}
+    body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+    .bottom-bar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+      z-index:58;gap:10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      border:1px solid var(--line);border-radius:999px;padding:8px;box-shadow:0 18px 40px rgba(20,20,16,.16)}
+    .bottom-bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;
+      font-weight:800;font-size:16px;letter-spacing:-.01em}
+    .bottom-bar .bb-call{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .bottom-bar .bb-apply{background:var(--red);color:#fff}
     .hero-top{grid-template-columns:1fr;gap:30px}
     .brand-grid,.claim-grid,.inq-grid{grid-template-columns:1fr;gap:44px}
     .brand-photo img{aspect-ratio:4/3}
@@ -571,8 +593,15 @@
     .menu.open{display:flex}
     .menu a{padding:15px 2px;border-bottom:1px solid var(--soft2)}
     .menu a::after{display:none}
-    .burger{display:block}
-    .nav-cta{display:none}
+    .burger{display:block;margin-left:0;padding:6px 4px}
+    .nav{gap:10px}
+    .logo{gap:8px}
+    .logo img{height:34px}
+    .logo .word{font-size:20px}
+    .logo small{font-size:8px;letter-spacing:.26em}
+    .nav-cta{display:inline-flex;align-items:center;margin-left:auto;padding:10px 16px;font-size:14px}
+    .nav-cta-num{display:none}
+    .menu{top:66px}
     .hero{padding-top:48px}
     .hero-top{margin-bottom:38px}
     .hero-ctas{flex-direction:column}
@@ -768,7 +797,7 @@
       <a href="#stores">매장 안내</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="nav-cta" href="#inquiry">가맹 문의 1588-9554</a>
+    <a class="nav-cta" href="#inquiry" aria-label="가맹 문의 1588-9554"><span class="nav-cta-label">가맹 문의</span><span class="nav-cta-num"> 1588-9554</span></a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
   </div>
 </header>
@@ -1375,6 +1404,11 @@
     <p style="margin-top:20px">© 지산목. All rights reserved.</p>
   </div>
 </footer>
+
+<nav class="bottom-bar" aria-label="빠른 상담">
+  <a class="bb-call" href="tel:15889554">전화하기</a>
+  <a class="bb-apply" href="#inquiry">상담 신청</a>
+</nav>
 
 <script src="assets/a0.js"></script>
 <script src="assets/a1.js"></script>
