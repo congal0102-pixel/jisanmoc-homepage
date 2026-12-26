@@ -457,7 +457,7 @@
   .gform-card .gform-lead{color:var(--muted);font-size:16.5px;line-height:1.75;margin:0 0 32px}
   .gform-cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:76px;
     background:var(--red);color:#fff;font-size:clamp(20px,2.4vw,24px);font-weight:800;letter-spacing:-.02em;
-    border-radius:999px;padding:20px 28px;text-align:center;
+    border-radius:999px;padding:20px 28px;text-align:center;margin-bottom:28px;cursor:pointer;position:relative;z-index:2;
     transition:background .3s,transform .3s var(--ease),box-shadow .3s}
   .gform-cta .arr{display:inline-block;transition:transform .3s var(--ease)}
   .gform-note{margin:20px 4px 0;font-size:14.5px;color:var(--muted);line-height:1.65;text-align:center}
@@ -1362,6 +1362,7 @@
         <div class="gform-card reveal">
           <h3>온라인으로 상담 신청하기</h3>
           <p class="gform-lead">아래 양식에 이름과 연락처를 남겨 주시면 담당자가 확인 후 연락드립니다.</p>
+          <a class="gform-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScB27K6RxrQuGmf2JVMHH0wn-SujgWfoZoBAUT1ZRl1oKpKLQ/viewform" target="_blank" rel="noopener">상담 신청서 열기 <span class="arr">→</span></a>
           <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScB27K6RxrQuGmf2JVMHH0wn-SujgWfoZoBAUT1ZRl1oKpKLQ/viewform?embedded=true" title="지산목 가맹 상담 신청" loading="lazy" style="width:100%;height:1400px;border:0;border-radius:12px;background:#fff"></iframe><p class="gform-note">양식이 보이지 않으면 <a href="https://docs.google.com/forms/d/e/1FAIpQLScB27K6RxrQuGmf2JVMHH0wn-SujgWfoZoBAUT1ZRl1oKpKLQ/viewform" target="_blank" rel="noopener">새 창에서 열기</a></p>
           <p class="gform-note">전화 상담은 <a href="tel:15889554">1588-9554</a>로도 가능합니다.</p>
           <div class="consent">
@@ -1413,6 +1414,22 @@
   <a class="bb-apply" href="#inquiry">상담 신청</a>
 </nav>
 
+<script>
+/* 상담 버튼: 무거운 이미지 스크립트보다 먼저 동작하게 등록 */
+(function(){
+  function goInquiry(e){
+    var t=document.getElementById('inquiry');
+    if(!t)return;
+    e.preventDefault();
+    ['vpBackdrop','lbBackdrop'].forEach(function(id){var b=document.getElementById(id);if(b)b.hidden=true;});
+    document.body.style.overflow='';
+    try{sessionStorage.setItem('jisanmocVideoPopupClosed','1');}catch(err){}
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    if(history.replaceState)history.replaceState(null,'','#inquiry');
+  }
+  document.querySelectorAll('a[href="#inquiry"]').forEach(function(a){a.addEventListener('click',goInquiry);});
+})();
+</script>
 <script src="assets/a0.js"></script>
 <script src="assets/a1.js"></script>
 <script src="assets/a2.js"></script>
