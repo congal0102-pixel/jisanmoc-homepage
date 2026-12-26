@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://congal0102-pixel.github.io/jisanmoc-homepage/sitemap.xml
